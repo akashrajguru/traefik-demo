@@ -37,7 +37,10 @@ kubectl create namespace traefik
 
 helm install traefik traefik/traefik \
   --namespace traefik \
-  --values traefik-values.yaml
+  --set deployment.kind=DaemonSet \
+  --set ports.web.hostPort=80 \
+  --set ports.websecure.hostPort=443 \
+  --set ingressRoute.dashboard.enabled=true
 ```
 
 Verify Traefik is running:
@@ -77,4 +80,32 @@ Verify the ingress:
 ```bash
 kubectl get ingress -n demo
 kubectl describe ingress nginx-ingress -n demo
+```
+## Step 5: Configure Local DNS
+
+Add an entry to your `/etc/hosts` file (or `C:\Windows\System32\drivers\etc\hosts` on Windows):
+
+```
+127.0.0.1 nginx.local
+```
+
+On Linux/Mac:
+```bash
+sudo echo "127.0.0.1 nginx.local" >> /etc/hosts
+```
+
+You should see the custom Nginx welcome page!
+
+## Step 7: Access Traefik Dashboard
+
+To access the Traefik dashboard, use port-forward:
+
+```bash
+kubectl port-forward -n traefik $(kubectl get pods -n traefik -l app.kubernetes.io/name=traefik -o name) 9000:9000
+```
+
+Then open your browser to:
+
+```
+http://localhost:9000/dashboard/
 ```
