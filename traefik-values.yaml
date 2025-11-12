@@ -1,0 +1,22 @@
+# Make Traefik accessible via NodePort (KIND requirement)
+service:
+  type: NodePort
+
+# Enable the dashboard (accessible at /dashboard/)
+ingressRoute:
+  dashboard:
+    enabled: true
+
+# Configure ports
+ports:
+  web:
+    nodePort: 30080
+  websecure:
+    nodePort: 30443
+
+# Additional configuration
+logs:
+  general:
+    level: INFO
+  access:
+    enabled: true
