@@ -49,3 +49,15 @@ kubectl get all -n traefik
 ## Step 3: Deploy Nginx Application
 
 Use file named `nginx-deployment.yaml`:
+
+Apply the deployment:
+
+```bash
+kubectl apply -f nginx-deployment.yaml
+```
+
+Verify the deployment:
+
+```bash
+kubectl get all -n demo
+```
