@@ -61,3 +61,20 @@ Verify the deployment:
 ```bash
 kubectl get all -n demo
 ```
+
+## Step 4: Create Ingress Resource
+
+Use a file named `nginx-ingress.yaml`:
+
+Apply the ingress:
+
+```bash
+kubectl apply -f nginx-ingress.yaml
+```
+
+Verify the ingress:
+
+```bash
+kubectl get ingress -n demo
+kubectl describe ingress nginx-ingress -n demo
+```
